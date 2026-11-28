@@ -8,7 +8,7 @@ function containOperators(components) {
 }
 
 function containNumbers(components) {
-  return components.some((component) => /^\d+$/.test(component));
+  return components.some((component) => /^[\d.]+$/.test(component));
 }
 
 function isOperator(char) {
@@ -82,7 +82,7 @@ function returnIndividualComponents(expression) {
       components.push(currentComponent);
       components.push(char);
       currentComponent = "";
-    } else if (isDigit(char) || char === ".") {
+    } else if (isDigit(char)) {
       currentComponent += char;
     } else {
       throw new Error("Invalid character in expression");
